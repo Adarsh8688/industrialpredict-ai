@@ -18,6 +18,14 @@ Both methods missed the defect in Run 3, Bearing 3. The RMS rule produced 1,146 
 
 ## Dashboard
 
+| Open | What you can do |
+|---|---|
+| [Power BI dashboard](powerbi/IndustrialPredict_AI.pbix) | Download the report and explore all three pages in Power BI Desktop. |
+| [Streamlit dashboard](http://127.0.0.1:58501/) | Open Bearing Replay and select Run 1, Bearing 3 to explore the vibration trend. |
+| [FastAPI Swagger UI](http://127.0.0.1:58000/docs) | Test a bearing reading using `POST /v1/score`. |
+
+For Streamlit and FastAPI, first follow [Run the local dashboard](#run-the-local-dashboard) to start Docker on your computer.
+
 ![IndustrialPredict AI Executive Overview showing bearing alerts and vibration trends](docs/screenshots/powerbi/01_executive_overview.png)
 
 The Power BI report covers executive monitoring, bearing diagnostics, and model costs. The Streamlit app lets users replay vibration readings by run and bearing. The FastAPI service scores an individual reading against the RMS threshold.
