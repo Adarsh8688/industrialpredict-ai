@@ -18,6 +18,8 @@ Both methods missed the defect in Run 3, Bearing 3. The RMS rule produced 1,146 
 
 ## Dashboard
 
+Open [Streamlit](http://127.0.0.1:58501/) or [FastAPI Swagger UI](http://127.0.0.1:58000/docs). In **Bearing Replay**, select **Run 1** and **Bearing 3**. The expected result is **1,999 readings**, **36 flagged readings**, and a **3.97× peak RMS ratio**.
+
 | Open | What you can do |
 |---|---|
 | [Power BI dashboard](powerbi/IndustrialPredict_AI.pbix) | Download the report and explore all three pages in Power BI Desktop. |
@@ -102,7 +104,3 @@ With Docker Desktop running and `POSTGRES_PASSWORD` set in `.env`, run:
 ```powershell
 docker compose -p industrialpredict-ai -f compose.yaml -f compose.api.yaml -f compose.dashboard.yaml up -d --build --wait
 ```
-
-Open [Streamlit](http://127.0.0.1:58501) or [FastAPI Swagger UI](http://127.0.0.1:58000/docs).
-In **Bearing Replay**, select **Run 1** and **Bearing 3**. The expected
-result is **1,999 readings**, **36 flagged readings**, and a **3.97× peak RMS ratio**.
