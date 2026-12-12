@@ -1,0 +1,18 @@
+services:
+  dashboard:
+    build:
+      context: ./apps/dashboard
+    environment:
+      INDUSTRIALPREDICT_API_URL: http://api:8000
+    volumes:
+      - ./data/processed/ims_held_out_scores.csv:/app/ims_held_out_scores.csv:ro
+    ports:
+      - "127.0.0.1:58501:8501"
+    depends_on:
+      api:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8501/', timeout=2).close()"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
